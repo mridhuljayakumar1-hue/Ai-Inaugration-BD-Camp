@@ -1,0 +1,9 @@
+{
+  "name": "blood-camp-ai-inauguration",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI inauguration stage app - NSS Karayogam Avarma blood donation camp",
+  "scripts": {
+    "start": "npx --yes serve . -l 5173"
+  }
+}

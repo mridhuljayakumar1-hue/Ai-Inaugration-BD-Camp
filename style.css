@@ -1,0 +1,44 @@
+:root{--bg:#12060a;--red:#e0112b;--gold:#ffc857;--text:#fff4ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:radial-gradient(ellipse at 50% 30%,#3a0a14,var(--bg) 70%);color:var(--text);font-family:"Noto Sans Malayalam","Manjari","Nirmala UI",system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:1}
+.stage{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:3vh 4vw;text-align:center}
+.scene{display:none;flex-direction:column;align-items:center;gap:2vh;animation:in .8s ease}
+.scene.on{display:flex}#s2.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(28px,5.5vw,84px);margin:0;color:var(--gold);line-height:1.2}
+h2{font-size:clamp(20px,3vw,44px);margin:0;font-weight:500}
+.org{font-size:clamp(14px,1.8vw,26px);letter-spacing:.05em;opacity:.85}
+#orb{width:clamp(110px,22vh,240px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a96,var(--red) 45%,#6b0010);box-shadow:0 0 60px 10px rgba(224,17,43,.6);animation:breathe 3s ease-in-out infinite;position:relative}
+#orb::before,#orb::after{content:"";position:absolute;top:40%;width:11%;height:14%;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff}
+#orb::before{left:30%}#orb::after{right:30%}
+#orb.talk{animation:talk .45s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.05);box-shadow:0 0 90px 18px rgba(224,17,43,.7)}}
+@keyframes talk{50%{transform:scale(1.12);box-shadow:0 0 120px 30px rgba(255,90,110,.8)}}
+#sub{min-height:14vh;max-width:90vw;font-size:clamp(20px,3.2vw,52px);line-height:1.5;text-shadow:0 2px 12px #000}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,200,87,.4);border-radius:20px;padding:2.5vh 3vw;font-size:clamp(18px,2.6vw,40px);line-height:1.6}
+.card b{color:var(--gold)}
+#lamp{height:38vh;width:auto;overflow:visible}
+.fl{opacity:0;transform-origin:center bottom;transform-box:fill-box}
+.fl.lit{opacity:1;filter:drop-shadow(0 0 10px #ffb300);animation:fk .25s infinite alternate}
+@keyframes fk{to{transform:scale(1.15,1.3)}}
+#count{font-size:clamp(36px,7vh,90px);color:var(--gold);font-weight:700;height:1.1em}
+#hud{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:0;right:0;z-index:3;text-align:center;font-size:12px;opacity:.35;font-family:system-ui,sans-serif}
+#hud:hover{opacity:.9}
+#msg{position:fixed;z-index:5;inset:auto 5vw 6vh;display:none;background:#1c0b10;border:1px solid var(--gold);border-radius:16px;padding:16px}
+#msg.on{display:block}
+#msg textarea{width:100%;height:22vh;background:#0c0407;color:var(--text);border:1px solid #555;border-radius:10px;padding:10px;font-size:20px;font-family:inherit}
+button{background:var(--red);color:#fff;border:0;border-radius:10px;padding:10px 20px;font-size:18px;cursor:pointer;margin:8px 8px 0 0;font-family:inherit}
+button.alt{background:#444}
+#start{font-size:clamp(20px,2.4vw,34px);padding:16px 40px}
+#tp{position:fixed;z-index:6;inset:4vh 5vw;display:none;overflow:auto;background:#1c0b10;border:1px solid var(--gold);border-radius:16px;padding:16px;font-size:16px}#tp.on{display:block}#tp textarea{width:100%;height:90px;background:#0c0407;color:var(--text);border:1px solid #555;border-radius:8px;padding:8px;font-family:inherit;font-size:15px}#tp div{margin-bottom:14px}#spec{position:static;width:150px;height:35px;opacity:.9}
+
+/* Banner backdrop: shown before the program starts and after it ends */
+#bd{position:fixed;inset:0;z-index:0;display:none;background:#000}
+#bd img{position:absolute;inset:0;width:100%;height:100%}
+#bd .bg{object-fit:cover;filter:blur(28px) brightness(.65);transform:scale(1.1)}
+#bd .fg{object-fit:contain}
+body.bd #bd{display:block}
+body.bd #orb,body.bd #spec,body.bd #sub,body.bd #fx{visibility:hidden}
+body.bd .org,body.bd #s0 h1,body.bd #s0 h2,body.bd #s4>*{display:none}
+body.bd #start{position:fixed;bottom:5vh;left:50%;transform:translateX(-50%);z-index:4;opacity:.92}
